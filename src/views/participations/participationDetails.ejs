@@ -1,0 +1,213 @@
+<div class="missions-container" style="max-width: 800px; margin: 0 auto;">
+
+  <div class="missions-header">
+    <h1 class="missions-title">Détails de la participation</h1>
+  </div>
+
+  <div class="mission-details">
+
+    <div class="detail-section">
+      <h3 class="section-subtitle">Bénévole</h3>
+
+      <div class="detail-row">
+        <span class="detail-label">Nom :</span>
+        <span class="detail-value">
+          <% if (participation.utilisateurId) { %>
+            <%= participation.utilisateurId.nom %> <%= participation.utilisateurId.prenom %>
+          <% } else { %>
+            <span style="color:#94a3b8;">Utilisateur supprimé</span>
+          <% } %>
+        </span>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="section-subtitle">Mission</h3>
+
+      <div class="detail-row">
+        <span class="detail-label">Titre :</span>
+        <span class="detail-value">
+          <% if (participation.missionId) { %>
+            <%= participation.missionId.titre %>
+          <% } else { %>
+            <span style="color:#94a3b8;">Mission supprimée</span>
+          <% } %>
+        </span>
+      </div>
+    </div>
+
+<div class="detail-section">
+  <h3 class="section-subtitle">Statut</h3>
+
+  <div class="detail-row">
+    <span class="detail-label">Statut :</span>
+    <span class="detail-value">
+      <span class="badge bg-secondary"><%= participation.statutParticipation %></span>
+    </span>
+  </div>
+
+  <% 
+    const missionEnCours = participation.missionId.statut === "en_cours";
+    const missionTerminee = participation.missionId.statut === "terminee";
+  %>
+
+  <div class="actions-section" style="margin-top:10px;">
+
+    <% if (!missionEnCours) { %>
+      <p style="color:#f87171; font-size:0.9rem;">
+        Vous ne pouvez changer le statut que lorsque la mission est <strong>En cours</strong>.
+      </p>
+    <% } %>
+
+    <form action="/participations/<%= participation._id %>/statut" method="post">
+      <input type="hidden" name="statutParticipation" value="Présente">
+      <button 
+        class="action-btn action-btn-violet"
+        <% if (!missionEnCours) { %> disabled <% } %>>
+        Marquer comme Présente
+      </button>
+    </form>
+
+    <form action="/participations/<%= participation._id %>/statut" method="post">
+      <input type="hidden" name="statutParticipation" value="Absente">
+      <button 
+        class="action-btn action-btn-grey"
+        <% if (!missionEnCours) { %> disabled <% } %>>
+        Marquer comme Absente
+      </button>
+    </form>
+
+  </div>
+</div>
+
+
+<div class="detail-section">
+  <h3 class="section-subtitle">Évaluation</h3>
+
+  <% if (!participation.evaluation) { %>
+
+    <% if (participation.statutParticipation !== "Présente" || !missionTerminee) { %>
+      <p style="color:#f87171; font-size:0.9rem;">
+L’évaluation sera accessible une fois la mission terminée.      </p>
+    <% } %>
+
+    <form action="/participations/<%= participation._id %>/evaluer" method="post">
+      <div class="evaluation-card">
+
+        <div class="slider-labels">
+          <span>Insuffisante</span>
+          <span>Moyenne</span>
+          <span>Bonne</span>
+          <span>Excellente</span>
+        </div>
+
+        <input 
+          type="range"
+          name="evaluationValue"
+          id="evaluationSlider"
+          class="evaluation-slider"
+          min="1" max="4"
+          value="2"
+          oninput="updateEvalLabel()"
+          <% if (!missionTerminee || participation.statutParticipation !== "Présente") { %> disabled <% } %>
+        >
+
+        <div class="evaluation-display">
+          Évaluation sélectionnée :
+          <strong id="evaluationLabel"></strong>
+        </div>
+
+        <button 
+          type="submit"
+          class="action-btn-blue-outline"
+          <% if (!missionTerminee || participation.statutParticipation !== "Présente") { %> disabled <% } %>>
+          Évaluer
+        </button>
+
+      </div>
+    </form>
+
+  <% } else { %>
+
+    <div class="detail-row">
+      <span class="detail-label">Évaluation :</span>
+      <span class="detail-value">
+        <span class="badge badge-eval"><%= participation.evaluation %></span>
+      </span>
+    </div>
+
+  <% } %>
+
+</div>
+
+
+
+<div class="detail-section">
+  <h3 class="section-subtitle">Attestation</h3>
+
+  <% 
+    const evaluationFaite = participation.evaluation !== null && participation.evaluation !== undefined;
+  %>
+
+  <% if (participation.attestation && participation.attestation.urlAttestation) { %>
+
+    <div class="attestation-card">
+
+      <div class="detail-row">
+        <span class="detail-label">Statut :</span>
+        <span class="detail-value">
+          <span class="badge bg-secondary">Disponible</span>
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Date :</span>
+        <span class="detail-value">
+          <%= new Date(participation.attestation.dateEmission).toLocaleDateString('fr-FR') %>
+        </span>
+      </div>
+
+      <div class="attestation-actions">
+        <a href="/participations/<%= participation._id %>/attestation/telecharger" class="action-btn action-btn-blue">
+          Télécharger l'attestation
+        </a>
+      </div>
+
+    </div>
+
+  <% } else { %>
+
+  <% if (!missionTerminee || participation.statutParticipation !== "Présente" || !evaluationFaite) { %>
+  <p style="color:#f87171; font-size:0.9rem;">
+    L’attestation sera disponible après la mission et une évaluation validée.
+  </p>
+<% } %>
+
+
+    <form action="/participations/<%= participation._id %>/attestation/generer" method="post">
+
+      <button 
+        type="submit"
+        class="action-btn-blue-outline"
+        <% if (!missionTerminee || participation.statutParticipation !== "Présente" || !evaluationFaite) { %> disabled <% } %>>
+        Générer l'attestation
+      </button>
+
+    </form>
+
+  <% } %>
+
+</div>
+
+
+  </div>
+</div>
+
+<script>
+  function updateEvalLabel() {
+    const v = document.getElementById("evaluationSlider").value;
+    const labels = {1:"Insuffisante", 2:"Moyenne", 3:"Bonne", 4:"Excellente"};
+    document.getElementById("evaluationLabel").textContent = labels[v];
+  }
+  updateEvalLabel();
+</script>

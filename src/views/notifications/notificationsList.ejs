@@ -1,0 +1,40 @@
+<div class="container-fluid">
+
+  <h1 class="h3 mb-4">Notifications</h1>
+
+  <div class="card table-card p-3">
+
+    <% if (notifications.length === 0) { %>
+      <p class="text-muted text-center">Aucune notification.</p>
+    <% } %>
+
+    <div class="table-responsive">
+      <table class="table table-borderless align-middle">
+
+        <tbody>
+          <% notifications.forEach(n => { %>
+            <tr class="notif-row <%= n.lu ? '' : 'notif-unread' %>">
+
+              <td>
+                <strong><%= n.message %></strong><br>
+                <small class="text-muted"><%= n.createdAt.toLocaleDateString("fr-FR") %></small>
+              </td>
+
+              <td class="text-end" style="width: 200px;">
+                <% if (!n.lu) { %>
+                  <form action="/notifications/<%= n._id %>/lire" method="POST">
+                    <button class="btn btn-primary btn-sm">Marquer comme lue</button>
+                  </form>
+                <% } %>
+              </td>
+
+            </tr>
+          <% }) %>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>

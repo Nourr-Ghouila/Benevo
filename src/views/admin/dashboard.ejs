@@ -1,0 +1,101 @@
+<div class="container-fluid">
+
+  <h1 class="h3 mb-4">Dashboard administrateur</h1>
+
+  <div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card stat-missions">
+      <div class="card-body">
+        <div class="stat-icon-container">
+          <i class="fas fa-briefcase stat-icon"></i>
+        </div>
+        <p class="text-muted mb-1">Missions</p>
+<h3 class="mb-0"><%= missions %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card stat-benevoles">
+      <div class="card-body">
+        <div class="stat-icon-container">
+          <i class="fas fa-users stat-icon"></i>
+        </div>
+        <p class="text-muted mb-1">Bénévoles</p>
+<h3 class="mb-0"><%= benevoles %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card stat-candidatures">
+      <div class="card-body">
+        <div class="stat-icon-container">
+          <i class="fas fa-file-alt stat-icon"></i>
+        </div>
+        <p class="text-muted mb-1">Candidatures en attente</p>
+        <h3 class="mb-0"><%= candidatures %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card stat-participations">
+      <div class="card-body">
+        <div class="stat-icon-container">
+          <i class="fas fa-calendar-check stat-icon"></i>
+        </div>
+        <p class="text-muted mb-1">Participations</p>
+        <h3 class="mb-0"><%= participations %></h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <div class="card table-card p-3">
+  <h5 class="mb-3" style="color:#c084fc;">Dernières candidatures</h5>
+
+  <div class="table-responsive">
+    <table class="table table-borderless align-middle">
+      <thead>
+        <tr>
+          <th>Bénévole</th>
+          <th>Mission</th>
+          <th>Date</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+
+ <tbody>
+  <% lastCandidatures.forEach(c => { %>
+    <tr>
+      <td><%= c.utilisateurId ? c.utilisateurId.nom + " " + c.utilisateurId.prenom : "Utilisateur supprimé" %></td>
+
+      <td><%= c.missionId ? c.missionId.titre : "Mission supprimée" %></td>
+
+      <td><%= c.createdAt ? c.createdAt.toLocaleDateString("fr-FR") : "-" %></td>
+
+     <td>
+  <% if (c.statut == "En_attente") { %>
+      <span class="badge badge-warning">En attente</span>
+
+  <% } else if (c.statut == "Acceptee") { %>
+      <span class="badge badge-success">Acceptée</span>
+
+  <% } else if (c.statut == "Refusee") { %>
+      <span class="badge badge-danger">Refusée</span>
+
+  <% } %>
+</td>
+
+    </tr>
+  <% }) %>
+</tbody>
+
+
+    </table>
+  </div>
+</div>
+
+
+</div>

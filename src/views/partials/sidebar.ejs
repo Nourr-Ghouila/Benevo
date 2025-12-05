@@ -1,0 +1,55 @@
+<aside class="sidebar d-flex flex-column p-3">
+  <div class="text-center mt-4 mb-3 ">
+    <div
+      class="admin-avatar rounded-circle bg-secondary d-flex align-items-center justify-content-center"
+    >
+      <i class="fa-solid fa-user"></i>
+    </div>
+<h5 class="sidebar-user-name mb-0">
+  <%= utilisateur.nom %> <%= utilisateur.prenom %>
+</h5>
+<p class="sidebar-user-role small mb-0">Administrateur</p>
+
+  </div>
+
+  <hr class="sidebar-separator" />
+
+  <span class="text-uppercase text-muted small mb-2">Navigation</span>
+
+  <ul class="nav nav-pills flex-column gap-1">
+    <li class="nav-item">
+      <a href="/dashboard" class="nav-link sidebar-link">
+        <i class="fa-solid fa-chart-line me-2"></i>
+        Dashboard
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="/missions" class="nav-link sidebar-link">
+        <i class="fa-solid fa-briefcase me-2"></i>
+        Missions
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="/candidatures" class="nav-link sidebar-link">
+        <i class="fa-solid fa-file-signature me-2"></i>
+        Candidatures
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="/participations" class="nav-link sidebar-link">
+        <i class="fa-solid fa-users-viewfinder me-2"></i>
+        Participations
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="/utilisateurs" class="nav-link sidebar-link">
+        <i class="fa-solid fa-user-group me-2"></i>
+        Bénévoles
+      </a>
+    </li>
+  </ul>
+</aside>

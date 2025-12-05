@@ -1,0 +1,91 @@
+<div class="missions-container" style="max-width: 650px; margin: 0 auto;">
+
+  <div class="missions-header mb-4"
+    style="padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.05);">
+    <h1 class="missions-title text-light fw-bold">Modifier la mission</h1>
+  </div>
+
+  <form action="/missions/<%= mission._id %>?_method=PUT" method="POST">
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Titre :</label>
+      <input type="text" name="titre" value="<%= mission.titre %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Description :</label>
+      <textarea name="description" rows="4"
+        class="form-control form-control-dark" required><%= mission.description %></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Lieu :</label>
+      <input type="text" name="lieu" value="<%= mission.lieu %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Date :</label>
+      <input type="date" name="dateMission"
+        value="<%= mission.dateMission ? mission.dateMission.toISOString().split('T')[0] : '' %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Heure début :</label>
+      <input type="time" name="heureDebut"
+        value="<%= mission.heureDebut %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Heure fin :</label>
+      <input type="time" name="heureFin"
+        value="<%= mission.heureFin %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Statut actuel :</label>
+      <div class="form-control form-control-dark text-light">
+        <%= mission.statut %>
+      </div>
+
+      <% if (mission.statut === "annulee") { %>
+        <span class="badge bg-danger mt-2">Mission annulée</span>
+      <% } %>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Lien du guide :</label>
+      <input type="text" name="urlGuide"
+        value="<%= mission.urlGuide %>"
+        class="form-control form-control-dark" required>
+    </div>
+
+    <button type="submit"
+            class="btn text-light fw-semibold px-4"
+            style="background:#6d28d9; border-radius:8px;">
+      Modifier
+    </button>
+
+  </form>
+
+  <% if (mission.statut == "creee" || mission.statut == "ouverte") { %>
+    <form action="/missions/<%= mission._id %>/changer-statut"
+          method="POST"
+          onsubmit="return confirm('Annuler définitivement cette mission ?');"
+          class="mt-3">
+
+      <input type="hidden" name="statut" value="annulee">
+
+      <button class="btn btn-danger fw-semibold px-3"
+              style="border-radius:8px;">
+        Annuler la mission
+      </button>
+
+    </form>
+  <% } %>
+
+</div>

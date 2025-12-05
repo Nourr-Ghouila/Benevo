@@ -1,0 +1,59 @@
+<div class="missions-container" style="max-width: 650px; margin: 0 auto">
+  <div
+    class="missions-header mb-4"
+    style="padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05)"
+  >
+    <h1 class="missions-title text-light fw-bold">Créer une mission</h1>
+  </div>
+
+  <form id="missionForm" action="/missions/create" method="POST">
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Titre :</label>
+      <input type="text" name="titre" class="form-control form-control-dark"
+        required placeholder="Entrez le titre de la mission" />
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Description :</label>
+      <textarea name="description" rows="4" class="form-control form-control-dark"
+        required placeholder="Décrivez la mission..."></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Lieu :</label>
+      <input type="text" name="lieu" class="form-control form-control-dark"
+        required placeholder="Lieu où se déroule la mission" />
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Date de la mission :</label>
+      <input type="date" name="dateMission"
+        class="form-control form-control-dark" required />
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Heure de début :</label>
+      <input type="time" name="heureDebut" class="form-control form-control-dark" required />
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Heure de fin :</label>
+      <input type="time" name="heureFin" class="form-control form-control-dark" required />
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-light">Lien du guide :</label>
+      <input type="text" name="urlGuide" class="form-control form-control-dark"
+        required placeholder="https://..." />
+    </div>
+
+    <div class="text-end">
+      <button type="submit" class="btn text-light fw-semibold px-4"
+        style="background: #6d28d9; border-radius: 8px">
+        Enregistrer
+      </button>
+    </div>
+
+  </form>
+</div>

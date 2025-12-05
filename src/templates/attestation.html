@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Attestation de Participation</title>
+
+  <style>
+.page {
+  width: 100%;
+  height: 750px; 
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.certificate {
+  width: 100%;
+  height: 100%;
+  border: 6px solid #d4c186;
+  padding: 35px 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-block {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 42px; 
+  margin: 0;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 4px 0 15px 0;
+}
+
+.info-block {
+  text-align: center;
+  margin-top: 100px; 
+  /* margin-bottom: 20px; */
+}
+
+.info {
+  font-size: 22px;
+  line-height: 1.4;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 15px;
+  padding-top: 0;     
+  border-top: none;  
+  margin-top: 140px; 
+}
+
+.signature-img {
+  width: 130px;
+  margin-top: 0;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #1A365D;
+}
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="certificate">
+
+      <div class="header-block">
+        <img class="logo" src="data:image/png;base64,{{logoBase64}}" />
+        <h1>Attestation de Participation</h1>
+        <h2>Association Bénévo</h2>
+      </div>
+
+      <div class="info-block">
+        <p class="info">
+          Nous certifions que 
+          <span class="highlight">{{nom}} {{prenom}}</span> 
+          a participé activement à la mission 
+          <span class="highlight">{{mission}}</span>, 
+          réalisée le 
+          <span class="highlight">{{date}}</span>.
+        </p>
+      </div>
+
+      <div class="bottom">
+        <div class="date">Attestation générée le {{dateEmission}}</div>
+
+        <div class="signature-block">
+          <div>Signature</div>
+          <img class="signature-img" src="data:image/png;base64,{{signatureBase64}}">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

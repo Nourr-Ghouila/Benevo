@@ -1,0 +1,72 @@
+<div class="missions-container" style="max-width: 700px; margin: 0 auto;">
+
+  <div class="missions-header">
+    <h1 class="missions-title">Détails de la mission</h1>
+  </div>
+
+  <div class="mission-details">
+
+    <div class="detail-section">
+      <h2 class="mission-detail-title">
+        <span class="accent-bar"></span>
+        <%= mission.titre %>
+      </h2>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Lieu :</span>
+      <span class="detail-value"><%= mission.lieu %></span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Date :</span>
+      <span class="detail-value">
+        <%= mission.dateMission ? mission.dateMission.toLocaleDateString("fr-FR") : "Non spécifiée" %>
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Heure début :</span>
+      <span class="detail-value">
+        <%= mission.heureDebut %>
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Heure fin :</span>
+      <span class="detail-value">
+        <%= mission.heureFin %>
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Description :</span>
+      <div class="detail-value description-text">
+        <%= mission.description %>
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Guide :</span>
+      <a href="<%= mission.urlGuide %>" target="_blank" class="detail-link">
+        Voir le document
+      </a>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Statut :</span>
+      <span class="detail-value">
+        <span class="status-badge <%= mission.statut %>">
+          <%= mission.statut == 'creee' ? 'Créée' :
+              mission.statut == 'publiee' ? 'Publiée' :
+              mission.statut == 'en_cours' ? 'En cours' :
+              mission.statut == 'annulee' ? 'Annulée' :
+              mission.statut == 'terminee' ? 'Terminée' :
+              mission.statut %>
+        </span>
+      </span>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,55 @@
+<div class="missions-container">
+
+  <div class="missions-header">
+    <h1 class="missions-title">Détails de l'utilisateur</h1>
+  </div>
+
+  <div class="mission-details">
+
+    <div class="detail-row">
+      <span class="detail-label">Nom :</span>
+      <span class="detail-value">
+        <%= utilisateur.nom %> <%= utilisateur.prenom %>
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Email :</span>
+      <span class="detail-value"><%= utilisateur.email %></span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Rôle :</span>
+      <span class="detail-value"><%= utilisateur.role %></span>
+    </div>
+
+<div class="detail-row">
+  <span class="detail-label">Crédibilité :</span>
+
+  <span class="detail-value">
+
+    <form action="/utilisateurs/<%= utilisateur._id %>/credibilite" method="POST" style="margin-bottom:10px;">
+      <select name="credibilite" class="form-control-dark" style="width:180px;">
+        <option value="Faible"   <%= utilisateur.credibilite === "Faible" ? "selected" : "" %>>Faible</option>
+        <option value="Moyenne"  <%= utilisateur.credibilite === "Moyenne" ? "selected" : "" %>>Moyenne</option>
+        <option value="Elevee"   <%= utilisateur.credibilite === "Elevee" ? "selected" : "" %>>Élevée</option>
+      </select>
+
+    
+    </form>
+
+    <form method="POST" action="/utilisateurs/<%= utilisateur._id %>/credibilite/recalculer">
+      <button class="action-btn action-btn-blue-outline">
+        Recalculer automatiquement
+      </button>
+    </form>
+
+  </span>
+</div>
+
+
+
+
+  </div>
+
+</div>
